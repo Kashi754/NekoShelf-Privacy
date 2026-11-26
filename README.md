@@ -1,6 +1,6 @@
 # NekoShelf — Privacy Policy
 
-**Effective Date:** November 22, 2026  
+**Effective Date:** November 26, 2026  
 **Developer:** Kashi754  
 **Application:** NekoShelf (`com.kashi754.nekoshelf`)
 
@@ -22,10 +22,12 @@ All personal library data you create in NekoShelf is stored exclusively on your 
 - Series you add to your libraries or wishlist, along with cached series metadata, media type, creator names, tags, and cover image URLs
 - Owned/unowned volume selections and reading status (`Unread`, `Reading`, `Read`)
 - Custom series titles, descriptions, star ratings, and cover image selections
-- App display preferences (e.g., Light/Dark/System theme and Grid/Title view mode)
+- App display preferences (e.g., Light/Dark/System theme and Grid/Title view mode) and app edition/Pro entitlement status
 
-### Backup & Export
-NekoShelf allows you to manually export your library to a local `.json` backup file and import `.json` backup files using the Android system file picker. These files are saved only to the location you choose on your device.
+### Backup, Export & Android Cloud Sync
+- **Manual JSON Backup & Export:** NekoShelf allows you to manually export your library to a local `.json` backup file and import `.json` backup files using the Android system file picker. These files are saved only to the location you choose on your device.
+- **Android Auto Backup & Device Transfer:** If enabled in your device's Android system settings, Android Auto Backup and device-to-device transfer may back up your local SQLite database and app preferences (`backup_rules.xml` / `data_extraction_rules.xml`) to your personal Google account's app backup storage.
+- **Google Play BlockStore (Pro Entitlement Flag):** To preserve legacy paid/Pro status across app reinstalls and device upgrades without requiring user accounts, NekoShelf stores a 1-byte boolean entitlement token (`nekoshelf_pro_entitlement_v1`) via Google Play Services BlockStore with cloud backup enabled, governed by Google's privacy policy.
 
 ---
 
@@ -75,8 +77,8 @@ NekoShelf does not knowingly collect any personal information from children unde
 ## 5. Data Retention & Deletion
 
 Because all library data is stored locally on your device, you have full control over it at all times:
-- You can delete individual series, categories, or libraries directly within the app.
-- Clearing the app's storage in Android Settings or uninstalling NekoShelf permanently deletes all locally stored data from your device.
+- You can delete individual series, categories, or libraries, or clear the cover image cache directly within the app.
+- Clearing the app's storage in Android Settings or uninstalling NekoShelf permanently deletes all locally stored data from your device (any Android Auto Backup data in your Google account can be managed or deleted in your device's Google Backup settings).
 
 ---
 
