@@ -1,6 +1,6 @@
 # NekoShelf — Privacy Policy
 
-**Effective Date:** November 26, 2026  
+**Effective Date:** November 27, 2026  
 **Developer:** Kashi754  
 **Application:** NekoShelf (`com.kashi754.nekoshelf`)
 
@@ -20,9 +20,9 @@ All personal library data you create in NekoShelf is stored exclusively on your 
 
 - Your custom libraries/collections and categories
 - Series you add to your libraries or wishlist, along with cached series metadata, media type, creator names, tags, and cover image URLs
-- Owned/unowned volume selections and reading status (`Unread`, `Reading`, `Read`)
+- Owned/unowned volume selections, volume publication dates, and reading status (`Unread`, `Reading`, `Read`)
 - Custom series titles, descriptions, star ratings, and cover image selections
-- App display preferences (e.g., Light/Dark/System theme and Grid/Title view mode) and app edition/Pro entitlement status
+- App display and content preferences (e.g., Light/Dark/System theme, Grid/List view mode, app language, default title language, preferred cover locale, cover image cache size limit, and catalog tag exclusion list), release notification preferences and local notification deduplication keys, local cover image and on-device translation caches, and app edition/Pro entitlement status
 
 ### Backup, Export & Android Cloud Sync
 - **Manual JSON Backup & Export:** NekoShelf allows you to manually export your library to a local `.json` backup file and import `.json` backup files using the Android system file picker. These files are saved only to the location you choose on your device.
@@ -40,8 +40,13 @@ NekoShelf only declares the following permissions in its `AndroidManifest.xml`:
 - **How it is processed:** Camera frames are analyzed in real time **entirely on your device** using Google ML Kit Barcode Scanning. Camera images and video are **never** saved, recorded, or transmitted off your device.
 - **Optional:** You can use NekoShelf without granting camera permission by searching for series by title, `#tag`, `@author`, or `*artist`.
 
+### Notifications (`android.permission.POST_NOTIFICATIONS`)
+- **Purpose:** Used to post local reminders when an unowned volume in your library is approaching its English release date or has just been released.
+- **How it is processed:** Periodic release schedule checks (`WorkManager`) and notification evaluations run **entirely on your device**. NekoShelf does **not** use Firebase Cloud Messaging (FCM), remote push servers, or device push tokens.
+- **Optional:** You can disable release notifications at any time in **Settings → Notifications & Releases** or in Android's system notification settings.
+
 ### Internet (`android.permission.INTERNET`)
-- **Purpose:** Used to fetch public manga and book series metadata, volume lists, publication dates, ISBN records, and cover art from third-party public APIs over HTTPS when you search for, add, or refresh a series.
+- **Purpose:** Used to fetch public manga and book series metadata, volume lists, upcoming and recent publication dates, ISBN records, and cover art from third-party public APIs over HTTPS when you search for, add, or refresh a series, when on-device background release sync checks for newly announced volumes, or when downloading optional Google ML Kit on-device translation language models.
 
 ### Network State (`android.permission.ACCESS_NETWORK_STATE`)
 - **Purpose:** Used solely on your device to check whether an active internet connection is available so NekoShelf can switch cleanly into offline mode without attempting failed network requests.
@@ -53,16 +58,18 @@ NekoShelf does **not** request Bluetooth, Wi-Fi scanning, local network (`ACCESS
 
 ## 3. Third-Party Services & Public Data Sources
 
-When your device is online and you search for series, scan an ISBN barcode, open series details, or refresh metadata, the app makes direct HTTPS requests from your device to the following public APIs:
+When your device is online and you search for series, scan an ISBN barcode, open series details, refresh metadata, or run periodic/manual release schedule checks, the app makes direct HTTPS requests from your device to the following public APIs:
 
 1. **MangaBaka API (`https://api.mangabaka.org` / `https://cdn.mangabaka.dev`)** — Used as the primary catalog to search manga, light novel, manhwa, and manhua series metadata, descriptions, creator credits, tags and content ratings, community ratings, edition/ISBN records, recommendations, and cover art.
 2. **MangaDex API (`https://api.mangadex.org` / `https://uploads.mangadex.org`)** — Used as a fallback and for legacy entries to fetch series metadata, descriptions, tags and content ratings, community ratings, volume numbers, and cover art.
-3. **Anime News Network Encyclopedia API (`https://cdn.animenewsnetwork.com/encyclopedia/api.xml`)** — Used to look up authoritative tankoubon volume counts, North American English release dates, ISBNs, and supplementary series summaries and cover art.
-4. **Penguin Random House (`https://images.randomhouse.com`)** — Used to retrieve English edition cover art for PRH-distributed publishers (including Seven Seas Entertainment and Kodansha) by ISBN.
-5. **English Wikipedia MediaWiki API (`https://en.wikipedia.org/w/api.php`)** — Used to look up English print volume release dates and ISBN records (content licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
-6. **Apple Books / iTunes Search API (`https://itunes.apple.com/search`)** — Used to look up US English edition publication dates and English volume cover art.
-7. **OpenLibrary Books API (`https://openlibrary.org/api/books`)** — Used to resolve scanned book ISBN barcodes to series titles and volume numbers (CC0 bibliographic data).
-8. **Google Books API (`https://www.googleapis.com/books/v1/volumes`)** — Used as a fallback to resolve scanned book ISBN barcodes to series titles and volume numbers.
+3. **Penguin Random House (`https://api.penguinrandomhouse.com` / `https://images.randomhouse.com`)** — Used as a primary source of truth for Coming Soon and published English release dates (`onsale`), ISBN cross-referencing for upcoming volumes, and English edition cover art for PRH-distributed publishers (including Viz Media, Seven Seas Entertainment, Kodansha, and Square Enix).
+4. **Apple Books / iTunes Search API (`https://itunes.apple.com/search`)** — Used as a primary source of truth for US English pre-order and published edition release dates and English volume cover art.
+5. **Yatta-Tachi (`https://yattatachi.com/wp-json/wp/v2/posts`) & BookWalker Global (`https://global.bookwalker.jp`)** — Used as supplemental sources for monthly English manga, light novel, manhwa, and digital-first volume release schedules.
+6. **Anime News Network Encyclopedia API (`https://cdn.animenewsnetwork.com/encyclopedia/api.xml`)** — Used to look up authoritative tankoubon volume counts, North American English release dates, ISBNs, and supplementary series summaries and cover art.
+7. **English Wikipedia MediaWiki API (`https://en.wikipedia.org/w/api.php`)** — Used to look up English print volume release dates and ISBN records (content licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+8. **OpenLibrary Books API (`https://openlibrary.org/api/books`)** — Used to resolve scanned book ISBN barcodes to series titles and volume numbers (CC0 bibliographic data).
+9. **Google Books API (`https://www.googleapis.com/books/v1/volumes`)** — Used to resolve scanned book ISBN barcodes and look up supplemental English volume publication dates.
+10. **Google ML Kit On-Device Translation** — When you select a non-bundled app language or use on-device translation for long-tail tags or series synopses, Google ML Kit downloads the required offline language model to your device from Google's model hosting servers. All text translation is performed **entirely on your device** and cached locally; your personal library data and custom descriptions are never transmitted to any remote translation service.
 
 Standard network request metadata (such as your IP address and the search query or ISBN being looked up) is received by those third-party services in order to fulfill the request, subject to their respective privacy policies.
 
