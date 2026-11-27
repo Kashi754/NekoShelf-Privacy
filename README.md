@@ -51,6 +51,9 @@ NekoShelf only declares the following permissions in its `AndroidManifest.xml`:
 ### Network State (`android.permission.ACCESS_NETWORK_STATE`)
 - **Purpose:** Used solely on your device to check whether an active internet connection is available so NekoShelf can switch cleanly into offline mode without attempting failed network requests.
 
+### Google Play Billing (`com.android.vending.BILLING`)
+- **Purpose:** Used to process and verify optional one-time Pro upgrade purchases and restore existing purchase entitlements through the Google Play Store. All payment processing is handled directly by Google Play; NekoShelf never receives, processes, or stores your payment card or financial details.
+
 ### Note on Android 17+ "Nearby devices" (`Allowed to keep app working`)
 NekoShelf does **not** request Bluetooth, Wi-Fi scanning, local network (`ACCESS_LOCAL_NETWORK`), or any Nearby Devices permissions, and it never scans or communicates with devices on your local network. On **Android 17 and newer**, the Android operating system automatically displays **"Nearby devices — Allowed to keep app working"** in App Info as a system backwards-compatibility setting for apps targeting Android 16 (`targetSdk 36`) that declare `android.permission.INTERNET`. You may safely set **Nearby devices** to **Don't allow** in Android Settings without affecting any NekoShelf functionality.
 
