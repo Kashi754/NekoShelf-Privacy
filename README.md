@@ -1,6 +1,6 @@
 # NekoShelf — Privacy Policy
 
-**Effective Date:** November 27, 2026  
+**Effective Date:** December 5, 2026  
 **Developer:** Kashi754  
 **Application:** NekoShelf (`com.kashi754.nekoshelf`)
 
@@ -20,12 +20,14 @@ All personal library data you create in NekoShelf is stored exclusively on your 
 
 - Your custom libraries/collections and categories
 - Series you add to your libraries or wishlist, along with cached series metadata, media type, creator names, tags, and cover image URLs
-- Owned/unowned volume selections, volume publication dates, and reading status (`Unread`, `Reading`, `Read`)
+- Owned, pre-ordered, ordered, and unowned volume selections, volume publication dates, reading status (`Unread`, `Reading`, `Read`), and any purchase price you record for a volume (stored in minor units of the shelf currency you choose)
 - Custom series titles, descriptions, star ratings, and cover image selections
-- App display and content preferences (e.g., Light/Dark/System theme, Grid/List view mode, app language, default title language, preferred cover locale, cover image cache size limit, and catalog tag exclusion list), release notification preferences and local notification deduplication keys, local cover image and on-device translation caches, and app edition/Pro entitlement status
+- Photos you pick as a series cover, copied into the app's private storage. These photos stay on your device, are not uploaded, are not included in JSON backups or Android Auto Backup, and are deleted when you delete the series or replace the cover
+- App display and content preferences (e.g., Light/Dark/System theme, Grid/List view mode, app language, default title language, preferred cover locale, shelf currency, cover image cache size limit, and catalog tag exclusion list), release notification preferences and local notification deduplication keys, local cover image and on-device translation caches, and app edition/Pro entitlement status
 
 ### Backup, Export & Android Cloud Sync
-- **Manual JSON Backup & Export:** NekoShelf allows you to manually export your library to a local `.json` backup file and import `.json` backup files using the Android system file picker. These files are saved only to the location you choose on your device.
+- **Manual JSON Backup & Export:** NekoShelf allows you to manually export your library to a local `.json` backup file and import `.json` backup files using the Android system file picker. These files are saved only to the location you choose on your device. JSON backups include recorded purchase prices and the shelf currency. Photos you picked as covers are not included.
+- **Shelf PDF share:** You can share a library or series as a PDF through the Android share sheet. NekoShelf writes that PDF in app cache and hands it to the app you choose. The PDF includes the shelf contents you confirmed (titles, volume ranges, read status, and a series description when you share one series). Recorded purchase prices are omitted. A cover is embedded only when a copy is already on the device; sharing does not download covers, and NekoShelf does not upload the PDF.
 - **Android Auto Backup & Device Transfer:** If enabled in your device's Android system settings, Android Auto Backup and device-to-device transfer may back up your local SQLite database and app preferences (`backup_rules.xml` / `data_extraction_rules.xml`) to your personal Google account's app backup storage.
 - **Google Play BlockStore (Pro Entitlement Flag):** To preserve legacy paid/Pro status across app reinstalls and device upgrades without requiring user accounts, NekoShelf stores a 1-byte boolean entitlement token (`nekoshelf_pro_entitlement_v1`) via Google Play Services BlockStore with cloud backup enabled, governed by Google's privacy policy.
 
@@ -52,7 +54,7 @@ NekoShelf only declares the following permissions in its `AndroidManifest.xml`:
 - **Purpose:** Used solely on your device to check whether an active internet connection is available so NekoShelf can switch cleanly into offline mode without attempting failed network requests.
 
 ### Google Play Billing (`com.android.vending.BILLING`)
-- **Purpose:** Used to process and verify optional one-time Pro upgrade purchases and restore existing purchase entitlements through the Google Play Store. All payment processing is handled directly by Google Play; NekoShelf never receives, processes, or stores your payment card or financial details.
+- **Purpose:** Used to process and verify optional one-time Pro upgrade purchases and restore existing purchase entitlements through the Google Play Store. All payment processing is handled directly by Google Play; NekoShelf never receives or stores your payment card, billing address, or Google Play payment details. A purchase price you type in for a volume is stored only on your device as part of your library, as described above.
 
 ### Note on Android 17+ "Nearby devices" (`Allowed to keep app working`)
 NekoShelf does **not** request Bluetooth, Wi-Fi scanning, local network (`ACCESS_LOCAL_NETWORK`), or any Nearby Devices permissions, and it never scans or communicates with devices on your local network. On **Android 17 and newer**, the Android operating system automatically displays **"Nearby devices — Allowed to keep app working"** in App Info as a system backwards-compatibility setting for apps targeting Android 16 (`targetSdk 36`) that declare `android.permission.INTERNET`. You may safely set **Nearby devices** to **Don't allow** in Android Settings without affecting any NekoShelf functionality.
