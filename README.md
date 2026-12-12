@@ -1,6 +1,6 @@
 # NekoShelf — Privacy Policy
 
-**Effective Date:** December 5, 2026  
+**Effective Date:** December 12, 2026  
 **Developer:** Kashi754  
 **Application:** NekoShelf (`com.kashi754.nekoshelf`)
 
@@ -20,14 +20,16 @@ All personal library data you create in NekoShelf is stored exclusively on your 
 
 - Your custom libraries/collections and categories
 - Series you add to your libraries or wishlist, along with cached series metadata, media type, creator names, tags, and cover image URLs
-- Owned, pre-ordered, ordered, and unowned volume selections, volume publication dates, reading status (`Unread`, `Reading`, `Read`), and any purchase price you record for a volume (stored in minor units of the shelf currency you choose)
+- Owned, pre-ordered, ordered, and unowned volume selections, volume publication dates, reading status (`Unread`, `Reading`, `Read`), any purchase price you record for a volume, any retail or list price stored for a volume, and any store, condition, or shelf location you record for a copy (prices are stored in minor units of the shelf currency you choose)
 - Custom series titles, descriptions, star ratings, and cover image selections
 - Photos you pick as a series cover, copied into the app's private storage. These photos stay on your device, are not uploaded, and are deleted when you delete the series or replace the cover. A library backup you export includes those photos. Android Auto Backup does not.
 - App display and content preferences (e.g., Light/Dark/System theme, Grid/List view mode, app language, default title language, preferred cover locale, shelf currency, cover image cache size limit, and catalog tag exclusion list), release notification preferences and local notification deduplication keys, local cover image and on-device translation caches, and app edition/Pro entitlement status
 
 ### Backup, Export & Android Cloud Sync
-- **Manual backup and export:** NekoShelf lets you export a library to a `.zip` backup through the Android system file picker, and import a `.zip` or an older `.json` backup. The file is saved only where you choose. The backup includes your libraries, volume progress, recorded purchase prices, the shelf currency, and photos you picked as covers. An older `.json` backup still imports, without those photos.
-- **Shelf PDF share:** You can share a library or series as a PDF through the Android share sheet. NekoShelf writes that PDF in app cache and hands it to the app you choose. The PDF includes the shelf contents you confirmed (titles, volume ranges, read status, and a series description when you share one series). Recorded purchase prices are omitted. A cover is embedded only when a copy is already on your device; sharing does not download covers, and NekoShelf does not upload the PDF.
+- **Manual backup and export:** NekoShelf lets you export libraries as a `.zip` backup or a `.csv` spreadsheet through the Android system file picker, and import a `.zip` or an older `.json` backup. The file is saved only where you choose. A ZIP backup includes your libraries, volume progress, recorded purchase prices, retail prices, store, condition, shelf location, the shelf currency, and photos you picked as covers. A CSV export includes libraries, progress, categories, recorded purchase prices, retail prices, store, condition, and shelf location. It does not include device cover photos. An older `.json` backup still imports, without those photos.
+- **CSV spreadsheet import:** You can import a UTF-8 CSV file you choose. The file stays on your device. Importing a CSV replaces the chosen library with the contents of that spreadsheet. To match titles, NekoShelf may look up ISBNs and series titles with the catalog services listed below.
+- **MyAnimeList and AniList import:** You can import a MyAnimeList manga XML export, or a MAL-compatible AniList XML export, that you choose. The file stays on your device. NekoShelf matches each manga title through the catalog services listed below and saves reading progress onto the library you pick. Anime entries are skipped.
+- **Shelf PDF share:** You can share a library or series as a PDF through the Android share sheet. NekoShelf writes that PDF in app cache and hands it to the app you choose. The PDF includes the shelf contents you confirmed (titles, volume ranges, read status, and a series description when you share one series). Recorded purchase prices are omitted. A single-series PDF can include a recorded retail price, store, condition, and shelf location. A cover is embedded only when a copy is already on your device; sharing does not download covers, and NekoShelf does not upload the PDF.
 - **Android Auto Backup & Device Transfer:** If enabled in your device's Android system settings, Android Auto Backup and device-to-device transfer may back up your local SQLite database and app preferences (`backup_rules.xml` / `data_extraction_rules.xml`) to your personal Google account's app backup storage.
 - **Google Play BlockStore (Pro Entitlement Flag):** To preserve legacy paid/Pro status across app reinstalls and device upgrades without requiring user accounts, NekoShelf stores a 1-byte boolean entitlement token (`nekoshelf_pro_entitlement_v1`) via Google Play Services BlockStore with cloud backup enabled, governed by Google's privacy policy.
 
@@ -48,7 +50,7 @@ NekoShelf only declares the following permissions in its `AndroidManifest.xml`:
 - **Optional:** You can disable release notifications at any time in **Settings → Notifications & Releases** or in Android's system notification settings.
 
 ### Internet (`android.permission.INTERNET`)
-- **Purpose:** Used to fetch public manga and book series metadata, volume lists, upcoming and recent publication dates, ISBN records, and cover art from third-party public APIs over HTTPS when you search for, add, or refresh a series, when on-device background release sync checks for newly announced volumes, or when downloading optional Google ML Kit on-device translation language models.
+- **Purpose:** Used to fetch public manga and book series metadata, volume lists, upcoming and recent publication dates, ISBN records, retail list prices, and cover art from third-party public APIs over HTTPS when you search for, add, refresh, or import a series, when on-device background release sync checks for newly announced volumes, or when downloading optional Google ML Kit on-device translation language models.
 
 ### Network State (`android.permission.ACCESS_NETWORK_STATE`)
 - **Purpose:** Used solely on your device to check whether an active internet connection is available so NekoShelf can switch cleanly into offline mode without attempting failed network requests.
@@ -73,7 +75,7 @@ When your device is online and you search for series, scan an ISBN barcode, open
 6. **Anime News Network Encyclopedia API (`https://cdn.animenewsnetwork.com/encyclopedia/api.xml`)** — Used to look up authoritative tankoubon volume counts, North American English release dates, ISBNs, and supplementary series summaries and cover art.
 7. **English Wikipedia MediaWiki API (`https://en.wikipedia.org/w/api.php`)** — Used to look up English print volume release dates and ISBN records (content licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 8. **OpenLibrary Books API (`https://openlibrary.org/api/books`)** — Used to resolve scanned book ISBN barcodes to series titles and volume numbers (CC0 bibliographic data).
-9. **Google Books API (`https://www.googleapis.com/books/v1/volumes`)** — Used to resolve scanned book ISBN barcodes and look up supplemental English volume publication dates.
+9. **Google Books API (`https://www.googleapis.com/books/v1/volumes`)** — Used to resolve scanned book ISBN barcodes, look up supplemental English volume publication dates, and look up retail list prices for print ISBNs. When a Google Books API key is configured in the app build, that key is sent only on Google Books requests, together with the app package name and the signing certificate fingerprint, so Google can identify the Android app making the request.
 10. **Google ML Kit On-Device Translation** — When you select a non-bundled app language or use on-device translation for long-tail tags or series synopses, Google ML Kit downloads the required offline language model to your device from Google's model hosting servers. All text translation is performed **entirely on your device** and cached locally; your personal library data and custom descriptions are never transmitted to any remote translation service.
 
 Standard network request metadata (such as your IP address and the search query or ISBN being looked up) is received by those third-party services in order to fulfill the request, subject to their respective privacy policies.
